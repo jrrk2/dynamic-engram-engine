@@ -7,7 +7,16 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(OpenMP REQUIRED)
 
-set(GRACEMONT_FLAGS -O3 -march=gracemont -Wall -Wextra -Wpedantic)
+option(DEE_NO_VNNI "Build for AVX2-only CPUs (no AVX-VNNI/GFNI) using bit-exact AVX2 fallbacks" OFF)
+
+if(DEE_NO_VNNI)
+    # x86-64-v3 = AVX2 + FMA + F16C + BMI1/2 + LZCNT + MOVBE
+    set(GRACEMONT_FLAGS -O3 -march=x86-64-v3 -mtune=generic -Wall -Wextra -Wpedantic
+        -include ${CMAKE_CURRENT_SOURCE_DIR}/src/isa_compat.hpp)
+    message(STATUS "DEE_NO_VNNI=ON: targeting x86-64-v3 with AVX-VNNI/GFNI emulation")
+else()
+    set(GRACEMONT_FLAGS -O3 -march=gracemont -Wall -Wextra -Wpedantic)
+endif()
 
 add_executable(dynamic_engram_cli
     tools/dynamic_engram_cli.cpp

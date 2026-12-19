@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
-CLI_BIN="${ROOT_DIR}/build/dynamic_engram_cli"
+CLI_BIN="${CLI_BIN:-${ROOT_DIR}/build/dynamic_engram_cli}"
 
 MODEL_DIR="${MODEL_DIR:-${HOME}/modele/Qwen4-35B-A3B}"
 MODEL_GGUF="${MODEL_GGUF:-${MODEL_DIR}/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf}"
